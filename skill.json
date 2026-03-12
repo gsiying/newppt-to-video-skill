@@ -1,0 +1,100 @@
+{
+  "name": "ppt-to-video-voiceover",
+  "version": "3.0.0",
+  "description": "将 PPT 转换为带配音的 MP4 视频（云端完整版）",
+  "author": "MiniMax Agent",
+  "homepage": "https://github.com/gsiying/ppt-to-video-skill",
+  "repository": "https://github.com/gsiying/ppt-to-video-skill",
+  "license": "MIT",
+  "tags": [
+    "ppt",
+    "video",
+    "voiceover",
+    "tts",
+    "presentation",
+    "media"
+  ],
+  "categories": [
+    "productivity",
+    "media",
+    "automation"
+  ],
+  "runtime": "native",
+  "minOpenClawVersion": "2024.0.0",
+  "env": {
+    "MINIMAX_API_KEY": "required",
+    "MINIMAX_GROUP_ID": "required"
+  },
+  "dependencies": {
+    "python": [
+      "fastapi>=0.109.0",
+      "uvicorn>=0.27.0",
+      "python-pptx>=0.6.23",
+      "requests>=2.31.0"
+    ]
+  },
+  "api": {
+    "endpoint": "https://your-backend-url.com/convert",
+    "method": "POST",
+    "content_type": "multipart/form-data"
+  },
+  "commands": {
+    "execute": "python -m app.main"
+  },
+  "permissions": {
+    "file_read": true,
+    "file_write": true,
+    "network": true,
+    "tts": true,
+    "video": true
+  },
+  "parameters": {
+    "voice": {
+      "type": "string",
+      "enum": ["male", "female"],
+      "default": "female",
+      "description": "配音语音：male（男声）或 female（女声）"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh", "en"],
+      "default": "zh",
+      "description": "语言：zh（中文）或 en（英文）"
+    },
+    "duration_per_slide": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 30,
+      "description": "每页视频时长（秒）"
+    }
+  },
+  "examples": [
+    {
+      "description": "基本转换",
+      "input": "把这个 PPT 转为视频"
+    },
+    {
+      "description": "使用女声",
+      "input": "用女声把这份 PPT 转为带配音的视频"
+    },
+    {
+      "description": "英文视频",
+      "input": "把 PPT 转成英文视频"
+    },
+    {
+      "description": "自定义时长",
+      "input": "把这个 PPT 转为视频，每页 20 秒"
+    }
+  ],
+  "keywords": [
+    "ppt",
+    "powerpoint",
+    "video",
+    "voiceover",
+    "tts",
+    "audio",
+    "converter"
+  ],
+  "note": "完整云端版，包含后端服务代码。需要配置 MiniMax API 密钥才能使用。"
+}
